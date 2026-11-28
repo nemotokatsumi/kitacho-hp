@@ -150,6 +150,13 @@
                             <a id="gomi-ja" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-[var(--green)] text-white text-sm font-bold hover:bg-[var(--green-dark)] transition">日本語</a>
                             <a id="gomi-zh" lang="zh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-[var(--green)] text-white text-sm font-bold hover:bg-[var(--green-dark)] transition">中文</a>
                         </div>
+                        <div id="gomi-nendo" class="mt-3 pt-3 border-t border-black/5" hidden>
+                            <p id="gomi-nendo-label" class="text-xs font-bold text-[var(--muted)]"></p>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <a id="gomi-nendo-ja" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full border-2 border-[var(--green)] text-[var(--green-dark)] text-sm font-bold hover:bg-[var(--green-soft)] transition">日本語</a>
+                                <a id="gomi-nendo-zh" lang="zh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-full border-2 border-[var(--green)] text-[var(--green-dark)] text-sm font-bold hover:bg-[var(--green-soft)] transition">中文</a>
+                            </div>
+                        </div>
                     </div>
                     <ul class="card p-3">
                         <li><a class="link-item" href="https://www.city.kawaguchi.lg.jp/" target="_blank" rel="noopener noreferrer"><span class="ico"><i data-lucide="building-2"></i></span>川口市ホームページ<i data-lucide="arrow-up-right" class="ext"></i></a></li>
@@ -283,6 +290,15 @@
                 const link = document.getElementById('gomi-' + key);
                 if (latest.gomi[key]) link.href = latest.gomi[key]; else link.hidden = true;
             });
+            const nendo = window.KITACHO_GOMI_NENDO;
+            if (nendo) {
+                document.getElementById('gomi-nendo-label').textContent = nendo.label;
+                ['ja', 'zh'].forEach(key => {
+                    const link = document.getElementById('gomi-nendo-' + key);
+                    if (nendo[key]) link.href = nendo[key]; else link.hidden = true;
+                });
+                document.getElementById('gomi-nendo').hidden = false;
+            }
             document.getElementById('gomi-card').hidden = false;
         }
 
