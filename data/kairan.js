@@ -31,7 +31,7 @@ window.KITACHO_KAIRAN = [
                 name: '学校から',
                 items: [
                     { title: '仲町中だより 11月号', issuer: '川口市立仲町中学校', type: 'link', url: 'https://nakatyou.edumap.jp/files/download/1984' },
-                    { title: '仲町小だより 10月号', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-11/nakamachi-sho-dayori-10.pdf' }
+                    { title: '仲町小だより 10月号（10/16発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-11/nakamachi-sho-dayori-10.pdf' }
                 ]
             }
         ]
@@ -70,7 +70,7 @@ window.KITACHO_KAIRAN = [
                 name: '学校から',
                 items: [
                     { title: '仲町中だより 10月号', issuer: '川口市立仲町中学校', type: 'link', url: 'https://nakatyou.edumap.jp/files/download/1938' },
-                    { title: '仲町小だより 9月号（9・10月の行事予定）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-10/nakamachi-sho-dayori-09.pdf' }
+                    { title: '仲町小だより 9月号（9/15発行・9・10月の行事予定）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-10/nakamachi-sho-dayori-09.pdf' }
                 ]
             }
         ]
@@ -147,7 +147,7 @@ window.KITACHO_KAIRAN = [
             {
                 name: '学校から',
                 items: [
-                    { title: '仲町小だより 7月号', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-08/nakamachi-sho-dayori-07.pdf' }
+                    { title: '仲町小だより 7月号（7/16発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-08/nakamachi-sho-dayori-07.pdf' }
                 ]
             }
         ]
@@ -178,7 +178,7 @@ window.KITACHO_KAIRAN = [
                 name: '学校から',
                 items: [
                     { title: '仲町中だより 7月号', issuer: '川口市立仲町中学校', type: 'link', url: 'https://nakatyou.edumap.jp/files/download/1816' },
-                    { title: '仲町小だより 6月号', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-07/nakamachi-sho-dayori-06.pdf' }
+                    { title: '仲町小だより 6月号（6/15発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-07/nakamachi-sho-dayori-06.pdf' }
                 ]
             }
         ]
@@ -208,7 +208,7 @@ window.KITACHO_KAIRAN = [
                 name: '学校から',
                 items: [
                     { title: '仲町中だより 6月号', issuer: '川口市立仲町中学校', type: 'link', url: 'https://nakatyou.edumap.jp/files/download/1780' },
-                    { title: '仲町小だより 5月号', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-06/nakamachi-sho-dayori-05.pdf' }
+                    { title: '仲町小だより 5月号（5/15発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-06/nakamachi-sho-dayori-05.pdf' }
                 ]
             }
         ]
@@ -242,7 +242,7 @@ window.KITACHO_KAIRAN = [
                 name: '学校から',
                 items: [
                     { title: '仲町中だより 5月号', issuer: '川口市立仲町中学校', type: 'link', url: 'https://nakatyou.edumap.jp/files/download/1773' },
-                    { title: '仲町小だより 4月号', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-05/nakamachi-sho-dayori-04.pdf' }
+                    { title: '仲町小だより 4月号（4/15発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-05/nakamachi-sho-dayori-04.pdf' }
                 ]
             }
         ]
@@ -274,7 +274,7 @@ window.KITACHO_KAIRAN = [
                 name: '学校から',
                 items: [
                     { title: '仲町中だより 4月号', issuer: '川口市立仲町中学校', type: 'link', url: 'https://nakatyou.edumap.jp/files/download/1767' },
-                    { title: '仲町小だより 3月号', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-04/nakamachi-sho-dayori-03.pdf' }
+                    { title: '仲町小だより 3月号（3/17発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-04/nakamachi-sho-dayori-03.pdf' }
                 ]
             }
         ]
