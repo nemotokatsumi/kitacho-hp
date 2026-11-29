@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お知らせ一覧 | 西川口 北町町会</title>
+    <meta name="theme-color" content="#2f7d4f">
+    <meta name="description" content="西川口北町町会のお知らせを月ごとにすべて掲載しています。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap');
+        :root { --green: #2f7d4f; --green-dark: #1d5236; --green-soft: #e8f3ec; --cream: #fffbea; --sky: #eaf6fb; --ink: #1f2a24; --muted: #66736b; }
+        body { font-family: 'Noto Sans JP', sans-serif; background: #f5f6f1; color: var(--ink); -webkit-font-smoothing: antialiased; }
+        .font-round { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; }
+        .card { background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(31,42,36,.04), 0 8px 24px rgba(31,42,36,.06); }
+        .eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--green); }
+        .doc { display: flex; align-items: center; gap: .9rem; min-height: 60px; padding: .75rem 1rem; border-radius: 1rem; transition: background .2s; }
+        .doc:hover { background: var(--cream); }
+        .doc .ico { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .8rem; }
+        .doc .ico svg { width: 1.15rem; height: 1.15rem; }
+        .doc.is-pdf .ico { background: #fde8e4; color: #b4412b; }
+        .doc.is-link .ico { background: #d9f0f8; color: #1b6f8c; }
+        .badge { font-size: .65rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; white-space: nowrap; }
+        .is-pdf .badge { background: #fde8e4; color: #9a3522; }
+        .is-link .badge { background: #d9f0f8; color: #155a72; }
+        .month-chip { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #fff; border: 1px solid rgba(0,0,0,.08); }
+        .month-chip:hover { background: var(--green-soft); }
+    </style>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="data/news.js"></script>
+    <script src="js/news.js"></script>
+</head>
+<body>
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
+        <div class="max-w-4xl mx-auto flex items-center gap-3 px-4 py-3 md:py-4">
+            <a href="index.html" class="flex items-center gap-3" aria-label="西川口 北町町会 トップへ">
+                <span class="grid place-items-center w-9 h-9 md:w-10 md:h-10 rounded-xl bg-[var(--green)] text-white font-round font-bold">北</span>
+                <span>
+                    <span class="block font-round font-bold text-lg md:text-xl leading-tight">西川口 北町町会</span>
+                    <span class="block text-[11px] md:text-xs text-[var(--muted)]">みんなでつくる 安心・安全な北町</span>
+                </span>
+            </a>
+            <a href="index.html" class="ml-auto inline-flex items-center gap-1 min-h-[44px] px-3 text-sm font-bold text-[var(--green)] hover:text-[var(--green-dark)]"><i data-lucide="arrow-left" class="w-4 h-4"></i>トップへ</a>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        <p class="eyebrow px-1">NEWS</p>
+        <h1 class="font-round font-bold text-2xl md:text-3xl mt-1 px-1">お知らせ一覧</h1>
+        <p class="text-sm text-[var(--muted)] mt-3 px-1 leading-relaxed">これまでのお知らせを、新しい順に月ごとに掲載しています。</p>
+        <nav id="month-nav" class="flex flex-wrap gap-2 mt-6 px-1" aria-label="月の一覧"></nav>
+        <div id="months" class="mt-8 space-y-10"></div>
+    </main>
+
+    <footer class="mt-10 bg-[#163d29] text-white/50">
+        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITACHO CHONAIKAI</p>
+    </footer>
+
+    <script>
+        // 年月ごとにまとめて表示（例：2026.11.29 → 2026年11月）
+        function render() {
+            const nav = document.getElementById('month-nav');
+            const months = document.getElementById('months');
+            const groups = new Map();
+            KitachoNews.sorted().forEach(n => {
+                const [y, m] = n.date.split(/[.-]/);
+                const key = y + '-' + m;
+                if (!groups.has(key)) groups.set(key, { label: y + '年' + Number(m) + '月', rows: [] });
+                groups.get(key).rows.push(n);
+            });
+            if (groups.size === 0) {
+                months.appendChild(Object.assign(document.createElement('p'), { className: 'card p-10 text-center text-[var(--muted)]', textContent: '現在、お知らせはありません。' }));
+                return;
+            }
+            groups.forEach((group, key) => {
+                const chip = document.createElement('a');
+                chip.className = 'month-chip';
+                chip.href = '#n' + key;
+                chip.textContent = group.label;
+                nav.appendChild(chip);
+
+                const section = document.createElement('section');
+                section.id = 'n' + key;
+                section.className = 'scroll-mt-24';
+                const h2 = document.createElement('h2');
+                h2.className = 'font-round font-bold text-xl md:text-2xl px-1 mb-4';
+                h2.textContent = group.label;
+                const card = document.createElement('div');
+                card.className = 'card overflow-hidden divide-y divide-black/5';
+                group.rows.forEach(n => card.appendChild(KitachoNews.item(n)));
+                section.append(h2, card);
+                months.appendChild(section);
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>
