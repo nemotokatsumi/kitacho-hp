@@ -1,10 +1,10 @@
 // 新着（data/news.js）の最新日付のお知らせを1通にまとめ、公式LINEの友だち全員に送る。
-// MODE=preview なら文面を表示するだけで送らない。
+// MODE=preview なら文面を表示するだけで送らない。MODE=test なら LINE_TEST_USER_ID の人だけに送る。
 import fs from 'node:fs';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 
-const mode = process.env.MODE === 'send' ? 'send' : 'preview';
+const mode = ['send', 'test'].includes(process.env.MODE) ? process.env.MODE : 'preview';
 const custom = (process.env.CUSTOM_MESSAGE || '').trim();
 
 const ctx = { window: {} };
@@ -23,20 +23,26 @@ const text = `【西川口 北町町会】お知らせ（${latest}）\n\n${body}
 
 const summary = process.env.GITHUB_STEP_SUMMARY;
 const report = (s) => { console.log(s); if (summary) fs.appendFileSync(summary, s + '\n'); };
-report(`### ${mode === 'send' ? '送信した文面' : '確認だけ（送信していません）'}\n\n\`\`\`\n${text}\n\`\`\``);
+const title = { send: '友だち全員に送信する文面', test: '自分だけにテスト送信する文面', preview: '確認だけ（送信していません）' }[mode];
+report(`### ${title}\n\n\`\`\`\n${text}\n\`\`\``);
 
-if (mode !== 'send') process.exit(0);
+if (mode === 'preview') process.exit(0);
 
 const token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
 if (!token) throw new Error('GitHub Secrets に LINE_CHANNEL_ACCESS_TOKEN が登録されていません');
-const res = await fetch('https://api.line.me/v2/bot/message/broadcast', {
+const testUser = (process.env.LINE_TEST_USER_ID || '').trim();
+if (mode === 'test' && !testUser) throw new Error('GitHub Secrets に LINE_TEST_USER_ID が登録されていません');
+const endpoint = mode === 'test' ? 'push' : 'broadcast';
+const payload = { messages: [{ type: 'text', text: mode === 'test' ? `［テスト送信］\n${text}` : text }] };
+if (mode === 'test') payload.to = testUser;
+const res = await fetch(`https://api.line.me/v2/bot/message/${endpoint}`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         'X-Line-Retry-Key': crypto.randomUUID()
     },
-    body: JSON.stringify({ messages: [{ type: 'text', text }] })
+    body: JSON.stringify(payload)
 });
 if (!res.ok) throw new Error(`LINEへの送信に失敗しました（${res.status}）：${await res.text()}`);
-report('\nLINEへの送信が完了しました。');
+report(mode === 'test' ? '\n自分だけにテスト送信しました。' : '\nLINEの友だち全員に送信しました。');

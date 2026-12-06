@@ -8,6 +8,7 @@ on:
         type: choice
         options:
           - 確認だけ（送信しない）
+          - 自分だけにテスト送信
           - 送信する
         default: 確認だけ（送信しない）
       custom_message:
@@ -25,13 +26,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
       - name: 文面を作って送る
         env:
-          MODE: ${{ inputs.mode == '送信する' && 'send' || 'preview' }}
+          MODE: ${{ inputs.mode == '送信する' && 'send' || (inputs.mode == '自分だけにテスト送信' && 'test' || 'preview') }}
           CUSTOM_MESSAGE: ${{ inputs.custom_message }}
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_TEST_USER_ID: ${{ secrets.LINE_TEST_USER_ID }}
         run: node .github/scripts/line-notify.mjs
