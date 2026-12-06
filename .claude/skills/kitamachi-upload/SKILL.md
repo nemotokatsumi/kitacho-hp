@@ -1,5 +1,5 @@
 ---
-name: kitacho-upload
+name: kitamachi-upload
 description: 西川口 北町町会HPに回覧板・配布書類・ごみカレンダーなどのPDFを載せる手順。PDFやzipを渡されて「アップして」「回覧を載せて」と頼まれたとき、新着情報・北町カレンダーの登録をするときに使う。
 ---
 
@@ -11,17 +11,17 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
 
 | 種類 | ファイル |
 |---|---|
-| 回覧・配布書類 | `data/kairan.js` の `window.KITACHO_KAIRAN`（新しい月を**先頭**に追加） |
+| 回覧・配布書類 | `data/kairan.js` の `window.KITAMACHI_KAIRAN`（新しい月を**先頭**に追加） |
 | 月のごみ収集日カレンダー | 同じ月の `gomi: { ja, zh }` → `pdfs/gomi/YYYY-MM-ja.pdf` / `-zh.pdf` |
-| 年間ごみカレンダー | `data/kairan.js` 末尾の `window.KITACHO_GOMI_NENDO` |
+| 年間ごみカレンダー | `data/kairan.js` 末尾の `window.KITAMACHI_GOMI_NENDO` |
 | 回覧PDF本体 | `pdfs/kairan/YYYY-MM/<内容が分かる英小文字>.pdf` |
-| 新着情報 | `data/news.js` の `window.KITACHO_NEWS`（**先頭**に追加。トップは最新5件、全件は news.html） |
+| 新着情報 | `data/news.js` の `window.KITAMACHI_NEWS`（**先頭**に追加。トップは最新5件、全件は news.html） |
 
 ## 手順
 
 1. **受け取り**
    - zip はファイル名が Shift_JIS のことが多く、macOS の unzip では文字化け・失敗する。
-     `python3 -I .claude/skills/kitacho-upload/scripts/unzip_sjis.py <zip> <空の展開先>` で展開する（展開先は scratchpad 等の作業用フォルダ）。
+     `python3 -I .claude/skills/kitamachi-upload/scripts/unzip_sjis.py <zip> <空の展開先>` で展開する（展開先は scratchpad 等の作業用フォルダ）。
    - PDF の中身は pypdf などで文字を抜くか、画像として読んで確認する。
 2. **公式サイトで公開済みか確認**
    - 公開済み → `type: 'link'` で公式URL。
@@ -40,7 +40,7 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
    - カレンダー：`kitacho.nishikawaguchi@gmail.com`（トップに埋め込み）。
    - 日付のある行事は**過去の日付でも登録**する。省いたものがあれば必ず報告で明記する（例：日付が読み取れないポスター）。
    - ICS ファイルを作り、Chrome（Claude in Chrome）で Googleカレンダーの「設定 → インポート」から、追加先を北町カレンダーにして取り込む。ICS は file_upload で作業フォルダから渡せる。
-   - UID は `kitacho-<種類>-<MMDD>-<YYYY>@kitacho-hp` にそろえる（重複取り込み防止）。
+   - UID は `kitamachi-<種類>-<MMDD>-<YYYY>@kitamachi-hp` にそろえる（重複取り込み防止。2026-12-06以前に登録した分は kitacho- のまま）。
    - 取り込み後、公開表示（埋め込み）で反映を確認する。
 6. **確認して commit & push**
    - 置いたPDFのパスが全部存在するか確認する（`data/kairan.js` の url を走査）。

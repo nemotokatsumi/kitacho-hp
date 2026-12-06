@@ -47,9 +47,9 @@
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-    <script src="data/kairan.js"></script>
-    <script src="data/news.js"></script>
-    <script src="js/news.js"></script>
+    <script src="data/kairan.js?v=20261206"></script>
+    <script src="data/news.js?v=20261206"></script>
+    <script src="js/news.js?v=20261206"></script>
 </head>
 <body>
 
@@ -213,13 +213,13 @@
                 <p class="text-sm mt-2 leading-relaxed">加入に関するお問い合わせは、近隣の班長、または事務局までご連絡ください。</p>
             </div>
         </div>
-        <p class="text-center text-[10px] tracking-widest pb-8 text-white/40">&copy; 2026 NISHIKAWAGUCHI KITACHO CHONAIKAI</p>
+        <p class="text-center text-[10px] tracking-widest pb-8 text-white/40">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>
     </footer>
 
     <script>
         // 新着情報：最新5件だけ表示（全件は news.html）
         function renderNews() {
-            KitachoNews.render(document.getElementById('news-list'), 5);
+            KitamachiNews.render(document.getElementById('news-list'), 5);
         }
 
         // 月替わり写真：images/top/01.jpg〜12.jpg があれば表示。無ければ既定の写真（default.jpg）のまま
@@ -238,7 +238,7 @@
 
         // 回覧・ごみ収集日カレンダー：data/kairan.js の先頭（最新月）を表示
         function setupKairan() {
-            const latest = (window.KITACHO_KAIRAN || [])[0];
+            const latest = (window.KITAMACHI_KAIRAN || [])[0];
             if (!latest) return;
             document.getElementById('kairan-month').textContent = Number(latest.month.slice(5)) + '月';
             if (!latest.gomi) return;
@@ -247,7 +247,7 @@
                 const link = document.getElementById('gomi-' + key);
                 if (latest.gomi[key]) link.href = latest.gomi[key]; else link.hidden = true;
             });
-            const nendo = window.KITACHO_GOMI_NENDO;
+            const nendo = window.KITAMACHI_GOMI_NENDO;
             if (nendo) {
                 document.getElementById('gomi-nendo-label').textContent = nendo.label;
                 ['ja', 'zh'].forEach(key => {

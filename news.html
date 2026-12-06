@@ -27,8 +27,8 @@
         .month-chip:hover { background: var(--green-soft); }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-    <script src="data/news.js"></script>
-    <script src="js/news.js"></script>
+    <script src="data/news.js?v=20261206"></script>
+    <script src="js/news.js?v=20261206"></script>
 </head>
 <body>
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
@@ -53,7 +53,7 @@
     </main>
 
     <footer class="mt-10 bg-[#163d29] text-white/50">
-        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITACHO CHONAIKAI</p>
+        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>
     </footer>
 
     <script>
@@ -62,7 +62,7 @@
             const nav = document.getElementById('month-nav');
             const months = document.getElementById('months');
             const groups = new Map();
-            KitachoNews.sorted().forEach(n => {
+            KitamachiNews.sorted().forEach(n => {
                 const [y, m] = n.date.split(/[.-]/);
                 const key = y + '-' + m;
                 if (!groups.has(key)) groups.set(key, { label: y + '年' + Number(m) + '月', rows: [] });
@@ -87,7 +87,7 @@
                 h2.textContent = group.label;
                 const card = document.createElement('div');
                 card.className = 'card overflow-hidden divide-y divide-black/5';
-                group.rows.forEach(n => card.appendChild(KitachoNews.item(n)));
+                group.rows.forEach(n => card.appendChild(KitamachiNews.item(n)));
                 section.append(h2, card);
                 months.appendChild(section);
             });

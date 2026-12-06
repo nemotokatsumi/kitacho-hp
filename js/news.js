@@ -1,5 +1,5 @@
 // 新着情報の表示部品（index.html と news.html で共通）
-window.KitachoNews = (() => {
+window.KitamachiNews = (() => {
     function makeNewsItem(date, category, content, link) {
         const item = document.createElement('article');
         item.className = "px-5 py-4 md:px-6 hover:bg-[#fafbf7] transition flex flex-col md:flex-row md:items-center gap-2 md:gap-6";
@@ -41,7 +41,7 @@ window.KitachoNews = (() => {
 
     // 新しい日付順に並べた一覧を返す
     function sorted() {
-        return (window.KITACHO_NEWS || []).filter(n => n.date && n.content)
+        return (window.KITAMACHI_NEWS || []).filter(n => n.date && n.content)
             .sort((a, b) => b.date.replace(/[.-]/g, '').localeCompare(a.date.replace(/[.-]/g, '')));
     }
 

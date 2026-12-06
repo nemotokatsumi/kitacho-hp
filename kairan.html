@@ -27,7 +27,7 @@
         .month-chip:hover { background: var(--green-soft); }
     </style>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-    <script src="data/kairan.js"></script>
+    <script src="data/kairan.js?v=20261206"></script>
 </head>
 <body>
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-black/5">
@@ -55,7 +55,7 @@
     </main>
 
     <footer class="mt-10 bg-[#163d29] text-white/50">
-        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITACHO CHONAIKAI</p>
+        <p class="text-center text-[10px] tracking-widest py-8">&copy; 2026 NISHIKAWAGUCHI KITAMACHI CHOKAI</p>
     </footer>
 
     <script>
@@ -88,7 +88,7 @@
         }
 
         function render() {
-            const data = window.KITACHO_KAIRAN || [];
+            const data = window.KITAMACHI_KAIRAN || [];
             const nav = document.getElementById('month-nav');
             const months = document.getElementById('months');
             data.forEach((month, index) => {

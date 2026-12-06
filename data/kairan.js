@@ -1,6 +1,6 @@
 // 回覧／配布書類とごみ収集日カレンダーのデータ（新しい月を先頭に追加してください）
 // type: 'link' = 発行元の公式サイトへのリンク / 'pdf' = このサイトに置いたPDF
-window.KITACHO_KAIRAN = [
+window.KITAMACHI_KAIRAN = [
     {
         month: '2026-11',
         label: '2026年11月',
@@ -282,7 +282,7 @@ window.KITACHO_KAIRAN = [
 ];
 
 // ごみ収集日カレンダー（年間版）。年度が替わったら差し替えてください
-window.KITACHO_GOMI_NENDO = {
+window.KITAMACHI_GOMI_NENDO = {
     label: '令和8年度 年間版（2026年4月〜2027年3月）',
     ja: 'pdfs/gomi/2026-nendo-ja.pdf',
     zh: 'pdfs/gomi/2026-nendo-zh.pdf'
