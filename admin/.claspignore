@@ -1,5 +1,0 @@
-# Apps Script に送るのは次の3ファイルだけ
-**/**
-!Code.gs
-!Index.html
-!appsscript.json
