@@ -48,6 +48,12 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
    - GitHub Pages はキャッシュが約10分残るので、ユーザーには ⌘+Shift+R（強制再読み込み）を案内する。
    - 大きいPDFで push が失敗したら `git config http.postBuffer 524288000`。
 
+7. **LINEでお知らせ（本人がボタンを押す）**
+   - 送信は自動ではしない。push 後、ユーザーに「GitHub の Actions → 『LINEでお知らせを送る』→ Run workflow」を案内する。
+   - まず「確認だけ（送信しない）」で文面を見てもらい、良ければ「送信する」で再実行してもらう。
+   - 文面は `data/news.js` の**最新日付**の新着をまとめて1通になる。1回の回覧登録で送るのは1通だけにする（無料は月200通＝友だち数×回数）。同じ日付で余計な新着を足さないこと。
+   - 仕組み：`.github/workflows/line-notify.yml` と `.github/scripts/line-notify.mjs`。鍵は GitHub Secrets の `LINE_CHANNEL_ACCESS_TOKEN`（本人が登録。エージェントは扱わない）。
+
 ## 名称・掲載の決まり
 
 - 名称は「西川口 北町町会」、発行元・グループ名は「北町町会」（「町内会」は使わない。建物名の「町内会館」はそのまま）。

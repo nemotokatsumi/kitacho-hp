@@ -1,0 +1,37 @@
+name: LINEでお知らせを送る
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'まず「確認だけ」で文面を見てから「送信する」を選んでください'
+        type: choice
+        options:
+          - 確認だけ（送信しない）
+          - 送信する
+        default: 確認だけ（送信しない）
+      custom_message:
+        description: '本文を自分で書く場合だけ入力（空欄なら最新日付の新着から自動で作ります）'
+        required: false
+        default: ''
+
+concurrency:
+  group: line-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 文面を作って送る
+        env:
+          MODE: ${{ inputs.mode == '送信する' && 'send' || 'preview' }}
+          CUSTOM_MESSAGE: ${{ inputs.custom_message }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+        run: node .github/scripts/line-notify.mjs
