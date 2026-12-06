@@ -2,6 +2,37 @@
 // type: 'link' = 発行元の公式サイトへのリンク / 'pdf' = このサイトに置いたPDF
 window.KITAMACHI_KAIRAN = [
     {
+        month: '2026-12',
+        label: '2026年12月',
+        gomi: { ja: 'pdfs/gomi/2026-12-ja.pdf', zh: 'pdfs/gomi/2026-12-zh.pdf' },
+        groups: [
+            {
+                name: '北町町会から',
+                items: [
+                    { title: '北町 防災だより 2026年12月号', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/bousai-dayori.pdf' },
+                    { title: '令和8年度 歳末パトロールのご協力のお願い（12/14〜12/20 20:00〜21:00）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/saimatsu-patrol.pdf' },
+                    { title: '令和8年度「はたちの祝い」対象者調査のお願い（12/25締切）', issuer: '北町町会', type: 'pdf', url: 'pdfs/kairan/2026-12/hatachi-iwai.pdf' }
+                ]
+            },
+            {
+                name: '市・公共機関から',
+                items: [
+                    { title: '広報かわぐち 2026年12月号', issuer: '川口市', type: 'link', url: 'https://www.city.kawaguchi.lg.jp/soshiki/01010/020/2/reiwa07_1/50160.html' },
+                    { title: '年末・年始のごみ収集（令和8年度）', issuer: '川口市', type: 'pdf', url: 'pdfs/kairan/2026-12/nenmatsu-nenshi-gomi.pdf' },
+                    { title: '横曽根公民館だより 2026年12月号', issuer: '横曽根公民館', type: 'pdf', url: 'pdfs/kairan/2026-12/kouminkan-dayori.pdf' },
+                    { title: '西川口駅前交番 ミニ広報紙 令和8年12月号', issuer: '川口警察署 西川口駅前交番', type: 'pdf', url: 'pdfs/kairan/2026-12/kouban-minikouhou.pdf' }
+                ]
+            },
+            {
+                name: '学校から',
+                items: [
+                    { title: '仲町中だより 12月号', issuer: '川口市立仲町中学校', type: 'pdf', url: 'pdfs/kairan/2026-12/nakamachi-chu-dayori-12.pdf' },
+                    { title: '仲町小だより 11月号（11/17発行）', issuer: '川口市立仲町小学校', type: 'pdf', url: 'pdfs/kairan/2026-12/nakamachi-sho-dayori-11.pdf' }
+                ]
+            }
+        ]
+    },
+    {
         month: '2026-11',
         label: '2026年11月',
         gomi: { ja: 'pdfs/gomi/2026-11-ja.pdf', zh: 'pdfs/gomi/2026-11-zh.pdf' },
