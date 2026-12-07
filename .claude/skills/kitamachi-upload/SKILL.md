@@ -44,7 +44,7 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
    - 取り込み後、公開表示（埋め込み）で反映を確認する。
 6. **確認して commit & push**
    - 置いたPDFのパスが全部存在するか確認する（`data/kairan.js` の url を走査）。
-   - push 後、公開URL（https://nemotokatsumi.github.io/kitacho-hp/ 配下）が 200 を返すか確認する。
+   - push 後、公開URL（https://nishikawaguchi-kitamachi.jp/ 配下）が 200 を返すか確認する。
    - GitHub Pages はキャッシュが約10分残るので、ユーザーには ⌘+Shift+R（強制再読み込み）を案内する。
    - 大きいPDFで push が失敗したら `git config http.postBuffer 524288000`。
 

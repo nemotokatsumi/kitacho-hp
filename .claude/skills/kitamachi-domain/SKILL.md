@@ -12,7 +12,7 @@ description: 西川口 北町町会HPの独自ドメイン nishikawaguchi-kitama
 | 取得するドメイン | `nishikawaguchi-kitamachi.jp` |
 | 申し込み先 | お名前.com |
 | 名義・支払い | サイト管理者本人（個人で契約・個人で支払い） |
-| 今のURL | `https://nemotokatsumi.github.io/kitacho-hp/` |
+| 旧URL | `https://nemotokatsumi.github.io/kitacho-hp/`（新URLへ自動転送） |
 | 切り替え後のURL | `https://nishikawaguchi-kitamachi.jp/` |
 
 ## 進み具合（2026-12-07 15:20 JST 時点）
@@ -26,6 +26,15 @@ description: 西川口 北町町会HPの独自ドメイン nishikawaguchi-kitama
 | 2. GitHub アカウントでドメイン追加 | 済み（Settings → Pages → Add a domain）。**Verify はまだ通っていない**（12/7 15:20 に押したときは TXT が見つからなかった）。 |
 | 3. お名前.com の DNS 設定 | 済み。下の表の10行を「DNSレコード設定」で保存。同時に**ネームサーバーを 01〜04.dnsv.jp に変更**（初期設定の dns1/dns2.onamae.com はパーキング用で、DNSレコード設定が効かないため）。反映は最大72時間。 |
 | 4. Pages の Custom domain | 済み。`nishikawaguchi-kitamachi.jp` を保存し、GitHub が `CNAME` ファイルをコミットした（6f87ffc）。**消さないこと**。12/7 時点は「DNS Check in Progress」、証明書は未発行で Enforce HTTPS は押せない。 |
+
+### 12/7 夜の確認（Mac の Claude Code）
+
+- `git pull` 済み（CNAME 取り込み）。
+- DNS は Google（8.8.8.8）・Cloudflare（1.1.1.1）とも反映済み：A 4つ・AAAA 4つ・NS 01〜04.dnsv.jp・www の CNAME・TXT すべて返る。
+- **証明書は発行済み**（Let's Encrypt、ドメインと www の両方。GitHub が自動更新する）。`https://nishikawaguchi-kitamachi.jp/` でトップ・回覧・新着・PDF・データが 200。
+- www → `https://nishikawaguchi-kitamachi.jp/` に転送 OK。
+- 古い github.io は新ドメインに転送されるが、**まだ http:// への転送**（Enforce HTTPS が未チェックのため）。
+- `kitamachi-upload` の公開URLを新ドメインに置き換え済み。LINE通知の文面は `CNAME` を読んで自動で新ドメインになる。
 
 ### 残り
 
