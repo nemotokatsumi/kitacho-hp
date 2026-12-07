@@ -14,7 +14,7 @@ if (!news.length) throw new Error('data/news.js にお知らせがありませ�
 
 const site = fs.existsSync('CNAME')
     ? `https://${fs.readFileSync('CNAME', 'utf8').trim()}/`
-    : 'https://nemotokatsumi.github.io/kitacho-hp/';
+    : 'https://nishikawaguchi-kitamachi.jp/';
 
 const latest = news.map(n => n.date).sort().at(-1);
 const items = news.filter(n => n.date === latest);
