@@ -15,6 +15,42 @@ description: 西川口 北町町会HPの独自ドメイン nishikawaguchi-kitama
 | 今のURL | `https://nemotokatsumi.github.io/kitacho-hp/` |
 | 切り替え後のURL | `https://nishikawaguchi-kitamachi.jp/` |
 
+## 進み具合（2026-12-07 15:20 JST 時点）
+
+別のClaude（スマホのClaude Duet）がここまで進めた。続きはこの表の「残り」から。
+
+| 手順 | 状態 |
+|---|---|
+| 1. お名前.com で申し込み | 済み。12/6 申し込み、12/7 登録完了。1年・初年度1円、Whois情報公開代行あり、有料オプションなし。.jp なのでドメイン情報認証メールの対応は不要。 |
+| Whois の確認 | 済み。JPRS WHOIS で登録者名は非表示、公開連絡窓口はお名前.comの公開代行。本人の住所・電話は出ていない。有効期限 2027/12/31。 |
+| 2. GitHub アカウントでドメイン追加 | 済み（Settings → Pages → Add a domain）。**Verify はまだ通っていない**（12/7 15:20 に押したときは TXT が見つからなかった）。 |
+| 3. お名前.com の DNS 設定 | 済み。下の表の10行を「DNSレコード設定」で保存。同時に**ネームサーバーを 01〜04.dnsv.jp に変更**（初期設定の dns1/dns2.onamae.com はパーキング用で、DNSレコード設定が効かないため）。反映は最大72時間。 |
+| 4. Pages の Custom domain | 済み。`nishikawaguchi-kitamachi.jp` を保存し、GitHub が `CNAME` ファイルをコミットした（6f87ffc）。**消さないこと**。12/7 時点は「DNS Check in Progress」、証明書は未発行で Enforce HTTPS は押せない。 |
+
+### 残り
+
+1. ローカルで `git pull`（`CNAME` を取り込む）。
+2. DNS の反映を確認する（下の「確認コマンド」）。TXT が返ったら、GitHub の Settings → Pages → Verified domains で `nishikawaguchi-kitamachi.jp` の **Verify** を押す。
+3. リポジトリの Settings → Pages で DNS チェックが通り、証明書が出たら（最大24時間ほど）**Enforce HTTPS** にチェック。
+4. 4章の「確認する」を実施（新URL・www・古いURLの転送・回覧/新着/PDF/カレンダー）。
+5. 5章「切り替え後にやること」。github.io の URL 置き換え、リポジトリ名の変更は本人に確認してから。LINE は本人の作業。
+
+反映中は、古い github.io の URL も新ドメインへ転送されるため、DNS がまだ古い人には一時的にお名前.comの仮ページが見える。数時間で揃う。
+
+### 確認コマンド（Mac のターミナル / Windows のコマンドプロンプト）
+
+```
+nslookup nishikawaguchi-kitamachi.jp 8.8.8.8
+nslookup -type=TXT _github-pages-challenge-nemotokatsumi.nishikawaguchi-kitamachi.jp 8.8.8.8
+nslookup -type=NS nishikawaguchi-kitamachi.jp 8.8.8.8
+nslookup www.nishikawaguchi-kitamachi.jp 8.8.8.8
+```
+
+- 1行目：185.199.108〜111.153 の4つが出れば OK（12/7 15:18 時点で Google DNS は返していた）。
+- 2行目：TXT の値が出れば Verify を押せる。値は GitHub の Verified domains 画面と DNS 設定画面にある（ここには書かない）。
+- 3行目：01〜04.dnsv.jp になっていれば、ネームサーバー変更が反映済み。
+- 4行目：nemotokatsumi.github.io を経由して同じ4つの IP が出れば OK。
+
 ## 進め方の決まり（エージェント向け）
 
 - アカウント作成、パスワード・認証コードの入力、カード情報の入力、最後の「申し込む」ボタンは**本人が行う**。エージェントは画面の案内と、それ以外の入力・確認を手伝う。
@@ -45,7 +81,7 @@ description: 西川口 北町町会HPの独自ドメイン nishikawaguchi-kitama
 
 ## 3. お名前.com で DNS を設定
 
-ネームサーバーはお名前.comのまま使い、「DNSレコード設定」で次を追加する。
+お名前.com Navi → ネームサーバー/DNS → ドメインDNS → 「DNSレコード設定」で次を追加する。ネームサーバーはお名前.comの DNS 用（01〜04.dnsv.jp）にする（同じ画面のチェックボックスで一緒に変更できる）。
 
 | ホスト名 | 種類 | 値 |
 |---|---|---|
