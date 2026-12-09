@@ -164,7 +164,7 @@
                             <a href="https://line.me/R/ti/p/@806qxhtv" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-full bg-[#06C755] text-white text-sm font-bold hover:brightness-95 transition">友だち追加</a>
                         </div>
                     </div>
-                    <div id="gomi-card" class="card p-4 mb-4" hidden>
+                    <div id="gomi-card" class="card p-4 mb-4 scroll-mt-28" hidden>
                         <div class="flex items-center gap-3">
                             <span class="grid place-items-center w-10 h-10 rounded-xl bg-[#fff4c2] text-[#8a6a00]"><i data-lucide="trash-2" class="w-5 h-5"></i></span>
                             <span class="font-bold leading-snug">ごみ収集日カレンダー<span id="gomi-month" class="block text-xs font-medium text-[var(--muted)]"></span></span>
@@ -264,6 +264,11 @@
             setupMonthly();
             setupKairan();
             renderNews();
+        });
+        // LINEのメニューなどから #gomi-card のように直接開いたとき、表示が整ってから改めてその場所へ移動
+        window.addEventListener('load', () => {
+            const target = location.hash && document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
         });
     </script>
 </body>
