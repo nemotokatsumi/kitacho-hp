@@ -12,7 +12,7 @@ description: 西川口 北町町会HPの独自ドメイン nishikawaguchi-kitama
 | 取得するドメイン | `nishikawaguchi-kitamachi.jp` |
 | 申し込み先 | お名前.com |
 | 名義・支払い | サイト管理者本人（個人で契約・個人で支払い） |
-| 旧URL | `https://nemotokatsumi.github.io/kitacho-hp/`（新URLへ自動転送） |
+| 旧URL | `https://nemotokatsumi.github.io/kitacho-hp/`（リポジトリ名変更により 2026-12-09 から 404。住民向けのリンクはすべて新URLに差し替え済み） |
 | 切り替え後のURL | `https://nishikawaguchi-kitamachi.jp/` |
 
 ## 進み具合（2026-12-07 15:20 JST 時点）
@@ -36,7 +36,13 @@ description: 西川口 北町町会HPの独自ドメイン nishikawaguchi-kitama
 - 古い github.io は新ドメインに転送されるが、**まだ http:// への転送**（Enforce HTTPS が未チェックのため）。
 - `kitamachi-upload` の公開URLを新ドメインに置き換え済み。LINE通知の文面は `CNAME` を読んで自動で新ドメインになる。
 
-### 残り
+### 12/9 の状況
+
+- LINE のリッチメニュー6つ（ごみ収集日は `#gomi-card`）・応答メッセージ・プロフィールのWebサイト欄を新URLに変更済み（本人）。あいさつメッセージは元々URLなし。
+- リポジトリ名を `kitamachi-hp` に変更済み。旧 `github.io/kitacho-hp/` は 404、`github.io/kitamachi-hp/` は新ドメインへ 301。
+- 下の「残り」1〜5 はすべて完了。
+
+### 残り（12/7 時点のメモ。12/9 にすべて完了）
 
 1. ローカルで `git pull`（`CNAME` を取り込む）。
 2. DNS の反映を確認する（下の「確認コマンド」）。TXT が返ったら、GitHub の Settings → Pages → Verified domains で `nishikawaguchi-kitamachi.jp` の **Verify** を押す。
@@ -116,7 +122,7 @@ nslookup www.nishikawaguchi-kitamachi.jp 8.8.8.8
    - `https://nishikawaguchi-kitamachi.jp/` でトップが開く。
    - `https://www.nishikawaguchi-kitamachi.jp/` も開く（ドメインそのものに転送される）。
    - 回覧・新着・PDF・カレンダーの埋め込みが表示される（サイト内リンクは相対パスなので、そのまま動く）。
-   - 古い `https://nemotokatsumi.github.io/kitacho-hp/` が新しいURLに自動で転送される。
+   - 古い github.io のURL（リポジトリ名変更後は `https://nemotokatsumi.github.io/kitamachi-hp/`）が新しいURLに自動で転送される。
 
 ## 5. 切り替え後にやること
 
@@ -126,7 +132,7 @@ nslookup www.nishikawaguchi-kitamachi.jp 8.8.8.8
 | LINEのビジネスプロフィールのWebサイト欄を新URLに変更 | 本人 |
 | 友だち追加QRはLINE側のURLなので変更不要 | — |
 | `.claude/skills/kitamachi-upload/SKILL.md` などに書いてある github.io のURLを新URLに置き換える | エージェント |
-| GitHubのリポジトリ名を `kitacho-hp` → `kitamachi-hp` に変更（独自ドメインならURLに出ないので安全）。あわせてローカルの作業フォルダ名も変更し、`git remote set-url` で新しい名前に合わせる | エージェント（本人に確認してから） |
+| GitHubのリポジトリ名を `kitacho-hp` → `kitamachi-hp` に変更（独自ドメインならURLに出ないので安全）。あわせてローカルの作業フォルダ名も変更し、`git remote set-url` で新しい名前に合わせる | **済み（2026-12-09）**。リポジトリは `nemotokatsumi/kitamachi-hp` |
 | 回覧・チラシなど紙に載せるURLやQRがあれば新URLで作り直す | 相談して決める |
 
 ## つまずきやすい点

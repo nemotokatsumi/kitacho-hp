@@ -37,7 +37,7 @@ description: 西川口 北町町会HPに回覧板・配布書類・ごみカレ�
    - 形：`{ date: 'YYYY.MM.DD', category: '回覧'|'ごみ'|'イベント'|'交通規制' など, content, link }`
    - link はサイト内なら相対パス（例 `kairan.html#m2026-11`）、外部は https://。
 5. **北町カレンダーに行事を登録**
-   - カレンダー：`kitacho.nishikawaguchi@gmail.com`（トップに埋め込み）。
+   - カレンダー：`kitacho.nishikawaguchi@gmail.com`（トップに埋め込み）（町会用Gmailへの引っ越しを予定。引っ越し後はIDを書き換える）。
    - 日付のある行事は**過去の日付でも登録**する。省いたものがあれば必ず報告で明記する（例：日付が読み取れないポスター）。
    - ICS ファイルを作り、Chrome（Claude in Chrome）で Googleカレンダーの「設定 → インポート」から、追加先を北町カレンダーにして取り込む。ICS は file_upload で作業フォルダから渡せる。
    - UID は `kitamachi-<種類>-<MMDD>-<YYYY>@kitamachi-hp` にそろえる（重複取り込み防止。2026-12-06以前に登録した分は kitacho- のまま）。
